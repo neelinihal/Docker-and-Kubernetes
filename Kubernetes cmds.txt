@@ -1,0 +1,60 @@
+	🔧 CLUSTER & CONTEXT
+kubectl version
+kubectl cluster-info
+kubectl config get-contexts
+kubectl config use-context <context>
+kubectl get componentstatuses
+
+	📦 DEPLOYMENTS & PODS
+kubectl create deployment currency-conversion --image=neelinihal/currency-conversion-service:0.0.1
+kubectl expose deployment currency-conversion --type=LoadBalancer --port=8001
+kubectl get deploy
+kubectl get deployments
+kubectl get pods
+kubectl get pods -o wide
+kubectl get pods --all-namespaces
+kubectl describe pod <pod-name>
+kubectl delete pod <pod-name>
+
+	🔄 SCALING & UPDATES
+kubectl scale deployment <name> --replicas=3
+kubectl autoscale deployment <name> --min=1 --max=3 --cpu-percent=70
+kubectl set image deployment/<name> <container>=<new-image>
+kubectl rollout status deployment <name>
+kubectl rollout history deployment <name>
+kubectl rollout undo deployment <name> --to-revision=1
+kubectl edit deployment <name>   # e.g. set minReadySeconds
+
+	🌐 SERVICES & NETWORKING
+kubectl get svc
+kubectl get services
+kubectl get svc --watch
+kubectl describe svc <service-name>
+
+	📊 MONITORING & DEBUGGING
+kubectl get rs
+kubectl get replicaset
+kubectl get all
+kubectl get events
+kubectl get events --sort-by=.metadata.creationTimestamp
+kubectl logs <pod-name>
+kubectl logs -f <pod-name>
+kubectl top pod
+kubectl top nodes
+kubectl explain pods
+
+	🛠 CONFIG & MANIFESTS
+kubectl get deployment currency-conversion -o yaml >> deployment.yaml
+kubectl get service currency-conversion -o yaml >> service.yaml
+kubectl diff -f deployment.yaml
+kubectl apply -f deployment.yaml
+kubectl create configmap <name> --from-literal=KEY=VALUE
+kubectl get configmap
+kubectl get configmap <name> -o yaml >> configmap.yaml
+
+	🧹 CLEANUP
+kubectl delete all -l app=<app-name>
+kubectl delete hpa <name>
+
+
+watch curl http://35.232.9.139:8000/currency-conversion/from/USD/to/INR/quantity/10 => Give youe external IP

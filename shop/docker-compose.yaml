@@ -1,0 +1,27 @@
+version: '3.7'
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: tiger
+      MYSQL_DATABASE: wipro
+    networks:
+      - shop-net
+
+  shop:
+    build: .
+    image: neelinihal/shop:V.1.0
+    ports:
+      - "9000:9000"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/wipro
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: wipro
+    depends_on:
+      - mysql
+    networks:
+      - shop-net
+
+networks:
+  shop-net:
+    driver: bridge
